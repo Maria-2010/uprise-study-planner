@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## UPRISE architecture
+- Keep all user data in the versioned `uprise-data-v1` localStorage document through `StudyStoreProvider`; no backend or account layer, because UPRISE is a local-only buildathon app.
+- Derive dashboard, goal, streak, and analytics values from saved tasks and sessions with helpers in `src/lib/metrics.ts`; never duplicate totals in stored state.
+- Persist one active timer as timestamps plus accumulated seconds, so elapsed time survives reloads and pauses without interval drift.
+- Keep study-material extraction deterministic and browser-local in `src/lib/material-tools.ts`; no AI claims or external processing.
+
